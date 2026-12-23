@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo invisible</title>
+<meta name="claude:search" content="Página compartida de amigo invisible con estilo navideño. Cada persona del grupo añade su nombre, escribe su lista de deseos con precio aproximado y enlace, y pone su presupuesto; también hay un límite de gasto común. Parece un árbol de Navidad con etiquetas de regalo sobre fondo rojo y nieve. También llamado Secret Santa, lista de regalos o carta a Papá Noel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a13);--ink:light-dark(#1d1b1a,#f4efe8);--red:#b3121b;--red2:#8c0d14;--pine:light-dark(#1f5c3a,#2f8a57);--gold:#f2b632;--card:light-dark(#ffffff,#13281d);--line:light-dark(#e6dfd8,#24402f);--mute:light-dark(#6b6460,#a9b8ad);--field:light-dark(#faf8f6,#0f2118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;font-size:16px;color:inherit}
+input{background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:800}
+.btn{background:var(--red);color:#fff}
+.btn:hover{background:var(--red2)}
+.ghost{background:transparent;color:var(--mute);padding:0 10px}
+.ghost:hover{color:var(--red)}
+
+/* hero */
+.hero{position:relative;background:var(--red);color:#fff;overflow:hidden;background-image:radial-gradient(ellipse at 70% 110%,#d42a2f 0,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,7vw,84px);color:#fff}
+.hero p{max-width:46ch;margin:12px 0 22px;font-size:17px;color:#ffe9e6}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.stat span{font-size:14px;color:#ffd9d4}
+.limit{display:flex;align-items:center;gap:6px}
+.limit input{width:6.5em;background:rgba(255,255,255,.95);color:#1d1b1a;border:0;font-weight:800;font-size:22px;padding:4px 10px;min-height:44px}
+.tree{width:100%;max-height:420px;display:block}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(20px,110vh)}}
+@media(prefers-reduced-motion:reduce){.snow i{animation:none;top:auto}}
+
+/* add person */
+.add{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.add h2{font-size:clamp(32px,4vw,44px);color:var(--red);flex:1 1 100%}
+:root[data-theme=dark] .add h2{color:#ff6b6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add h2{color:#ff6b6b}}
+.add input{flex:1 1 220px;max-width:360px}
+.msg{color:var(--mute);font-size:15px;margin:0 0 20px}
+
+/* tags */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.tag{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px 18px 18px 18px;padding:26px 20px 18px;box-shadow:0 6px 0 var(--line)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tag header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.tag h3{font-size:34px;color:var(--pine);overflow-wrap:anywhere}
+.bud{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-size:15px;color:var(--mute)}
+.bud input{width:7em;font-weight:800}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:-6px 0 14px}
+.bar div{height:100%;background:var(--gold)}
+.bar.over div{background:var(--red)}
+ul{list-style:none;margin:0 0 14px;padding:0}
+li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+li .t{flex:1;overflow-wrap:anywhere}
+li .p{font-weight:800;white-space:nowrap}
+li a{color:var(--pine);font-weight:800;font-size:14px}
+li .ghost{min-height:36px;min-width:36px;padding:0}
+.empty{color:var(--mute);font-size:15px;padding:6px 0 12px}
+.wish{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px}
+.wish .url{grid-column:1/-1}
+.wish button{grid-column:1/-1}
+.sum{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.confirm{display:flex;gap:6px;align-items:center;font-size:14px}
+.confirm button{min-height:36px;padding:0 10px}
+.none{grid-column:1/-1;text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:18px;color:var(--mute)}
+.none h3{font-size:34px;color:var(--pine);margin-bottom:6px}
+footer{font-size:14px;color:var(--mute);text-align:center;padding-bottom:28px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.tree{max-height:260px;max-width:340px;margin:0 auto}}
+</style>
+</head>
+<body>
+<section class="hero band">
+  <div class="snow" id="snow"></div>
+  <div class="wrap">
+    <div>
+      <h1>Amigo invisible</h1>
+      <p>Apunta tu nombre, escribe lo que te haría ilusión y cuánto te gustaría que se gastaran. Todo el grupo ve la misma lista.</p>
+      <div class="stats">
+        <div class="stat"><label class="limit" for="limite"><input id="limite" type="number" min="0" step="1" inputmode="numeric" placeholder="30" aria-label="Límite de gasto del grupo"> €</label><span>límite por regalo</span></div>
+        <div class="stat"><b id="nPer">0</b><span>personas</span></div>
+        <div class="stat"><b id="nDes">0</b><span>deseos</span></div>
+      </div>
+    </div>
+    <svg class="tree" viewBox="0 0 400 420" role="img" aria-label="Árbol de Navidad con regalos">
+      <ellipse cx="200" cy="398" rx="190" ry="20" fill="#fff" opacity=".95"/>
+      <ellipse cx="226" cy="392" rx="120" ry="9" fill="#8c0d14" opacity=".25"/>
+      <rect x="186" y="330" width="28" height="56" rx="4" fill="#6b3a1e"/>
+      <rect x="200" y="330" width="14" height="56" fill="#4e2913"/>
+      <path d="M200 190 L320 345 Q200 362 80 345 Z" fill="#1f6b40"/>
+      <path d="M200 190 L320 345 Q262 356 200 357 Z" fill="#14502f"/>
+      <path d="M200 120 L290 262 Q200 280 110 262 Z" fill="#2a7d4c"/>
+      <path d="M200 120 L290 262 Q246 274 200 276 Z" fill="#1a5d37"/>
+      <path d="M200 55 L258 180 Q200 196 142 180 Z" fill="#35915a"/>
+      <path d="M200 55 L258 180 Q230 190 200 192 Z" fill="#226b41"/>
+      <path d="M200 55 L142 180" stroke="#7fd19a" stroke-width="3" opacity=".6"/>
+      <path d="M200 120 L110 262" stroke="#7fd19a" stroke-width="3" opacity=".5"/>
+      <path d="M200 190 L80 345" stroke="#7fd19a" stroke-width="3" opacity=".45"/>
+      <path d="M150 176 Q205 200 252 168 M120 256 Q200 286 284 248 M94 336 Q200 368 312 330" fill="none" stroke="#f2b632" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g fill="#f2b632"><circle cx="176" cy="150" r="7"/><circle cx="232" cy="228" r="8"/><circle cx="140" cy="300" r="8"/><circle cx="262" cy="310" r="8"/></g>
+      <g fill="#e03a3f"><circle cx="220" cy="140" r="7"/><circle cx="160" cy="226" r="8"/><circle cx="204" cy="300" r="8"/><circle cx="110" cy="330" r="7"/><circle cx="292" cy="336" r="7"/></g>
+      <g fill="#fff" opacity=".7"><circle cx="174" cy="147" r="2"/><circle cx="230" cy="225" r="2.4"/><circle cx="218" cy="137" r="2"/><circle cx="158" cy="223" r="2.4"/><circle cx="202" cy="297" r="2.4"/></g>
+      <path d="M200 22 l9 20 22 2 -17 14 5 21 -19 -11 -19 11 5 -21 -17 -14 22 -2z" fill="#f2b632"/>
+      <path d="M200 22 l9 20 22 2 -17 14 5 21 -19 -11z" fill="#d99a14"/>
+      <g>
+        <rect x="40" y="340" width="70" height="52" rx="4" fill="#fff"/><rect x="80" y="340" width="30" height="52" fill="#e9e2dc"/>
+        <rect x="68" y="340" width="14" height="52" fill="#e03a3f"/><rect x="40" y="358" width="70" height="12" fill="#e03a3f"/>
+        <path d="M75 340 q-22 -20 -6 -24 q10 0 6 24 q-4 -24 6 -24 q16 4 -6 24" fill="#e03a3f"/>
+      </g>
+      <g>
+        <rect x="290" y="350" width="80" height="42" rx="4" fill="#f2b632"/><rect x="330" y="350" width="40" height="42" fill="#d99a14"/>
+        <rect x="322" y="350" width="14" height="42" fill="#1f6b40"/><rect x="290" y="364" width="80" height="11" fill="#1f6b40"/>
+        <path d="M329 350 q-20 -16 -5 -20 q9 0 5 20 q-4 -20 5 -20 q15 4 -5 20" fill="#1f6b40"/>
+      </g>
+      <g>
+        <rect x="236" y="364" width="48" height="30" rx="3" fill="#2a7d4c"/><rect x="260" y="364" width="24" height="30" fill="#1f6b40"/>
+        <rect x="254" y="364" width="10" height="30" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap">
+    <form class="add" id="addForm">
+      <h2>Las cartas del grupo</h2>
+      <input id="nuevoNombre" maxlength="40" placeholder="Tu nombre" aria-label="Nombre de la persona" autocomplete="off">
+      <button class="btn" type="submit">Añadir persona</button>
+    </form>
+    <p class="msg" id="msg">Cargando la lista…</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<footer>Cualquiera del grupo con acceso para editar puede añadir y cambiar listas.</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => (Math.round(n * 100) / 100).toLocaleString('es-ES') + ' €';
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n >= 0 ? n : null; };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+// nieve
+const snow = $('snow');
+snow.innerHTML = Array.from({length: 34}, () => {
+  const s = 3 + Math.random() * 5;
+  return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s;top:${Math.random()<.5?'-10px':Math.random()*90+'%'}"></i>`;
+}).join('');
+
+let db = null, people = new Map(), dirty = new Set(), confirming = null, loaded = false;
+const grid = $('grid'), msg = $('msg');
+
+function stats() {
+  $('nPer').textContent = people.size;
+  $('nDes').textContent = [...people.values()].reduce((a, p) => a + (p.deseos?.length || 0), 0);
+}
+
+function cardHTML(id, p) {
+  const ws = p.deseos || [];
+  const total = ws.reduce((a, w) => a + (num(w.precio) || 0), 0);
+  const bud = num(p.presupuesto);
+  const pct = bud ? Math.min(100, total / bud * 100) : 0;
+  const list = ws.length ? `<ul>${ws.map(w => `<li><span class="t">${esc(w.texto)}${/^https:\/\//.test(w.enlace||'') ? ` · <a href="${esc(w.enlace)}" target="_blank" rel="noopener">ver</a>` : ''}</span>${num(w.precio)!=null ? `<span class="p">${esc(eur(num(w.precio)))}</span>` : ''}<button class="ghost" data-act="delw" data-w="${esc(w.id)}" aria-label="Quitar ${esc(w.texto)}">✕</button></li>`).join('')}</ul>` : `<p class="empty">Aún no hay deseos. ¡Escribe el primero!</p>`;
+  const del = confirming === id
+    ? `<span class="confirm">¿Borrar? <button class="btn" data-act="delp">Sí</button><button class="ghost" data-act="cancel">No</button></span>`
+    : `<button class="ghost" data-act="ask" aria-label="Borrar a ${esc(p.nombre)}">Borrar</button>`;
+  return `<header><h3>${esc(p.nombre)}</h3>${del}</header>
+    <label class="bud" for="b-${esc(id)}">Presupuesto <input id="b-${esc(id)}" data-act="bud" type="number" min="0" step="1" inputmode="decimal" placeholder="—" value="${bud ?? ''}"> €</label>
+    ${bud ? `<div class="bar${total > bud ? ' over' : ''}"><div style="width:${pct}%"></div></div>` : ''}
+    ${ws.length && total ? `<p class="sum">Suma de la lista: ${esc(eur(total))}${bud && total > bud ? ' · se pasa del presupuesto' : ''}</p>` : ''}
+    ${list}
+    <form class="wish" data-act="addw">
+      <input name="texto" maxlength="120" placeholder="Me gustaría…" aria-label="Nuevo deseo" required>
+      <input name="precio" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Precio €" aria-label="Precio aproximado">
+      <input class="url" name="enlace" type="url" placeholder="Enlace (opcional)" aria-label="Enlace">
+      <button class="btn" type="submit">Añadir deseo</button>
+    </form>`;
+}
+
+function renderCard(id) {
+  const p = people.get(id);
+  let el = grid.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (!p) { el?.remove(); return; }
+  if (el && el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { dirty.add(id); return; }
+  if (!el) { el = document.createElement('article'); el.className = 'tag'; el.dataset.id = id; }
+  el.innerHTML = cardHTML(id, p);
+  dirty.delete(id);
+  return el;
+}
+
+function render() {
+  const ids = [...people.keys()].sort((a, b) => (people.get(a).creado || 0) - (people.get(b).creado || 0));
+  grid.querySelector('.none')?.remove();
+  grid.querySelectorAll('.tag').forEach(el => { if (!people.has(el.dataset.id)) el.remove(); });
+  ids.forEach(id => { const el = renderCard(id) || grid.querySelector(`[data-id="${CSS.escape(id)}"]`); if (el) grid.appendChild(el); });
+  if (!ids.length && loaded) grid.innerHTML = `<div class="none"><h3>¡Aún no hay nadie!</h3>Escribe tu nombre arriba para empezar tu carta.</div>`;
+  stats();
+}
+
+grid.addEventListener('focusout', e => {
+  const card = e.target.closest('.tag');
+  setTimeout(() => { if (card && dirty.has(card.dataset.id) && !card.contains(document.activeElement)) renderCard(card.dataset.id); }, 0);
+});
+
+const save = (id, data) => db ? db.doc('personas/' + id).update(data).catch(err => { msg.textContent = 'No se pudo guardar: ' + (err?.message || err); }) : null;
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('.tag').dataset.id, p = people.get(id);
+  const act = b.dataset.act;
+  if (act === 'ask') { confirming = id; renderCard(id); }
+  else if (act === 'cancel') { confirming = null; renderCard(id); }
+  else if (act === 'delp') { confirming = null; db?.doc('personas/' + id).delete().catch(err => msg.textContent = 'No se pudo borrar: ' + (err?.message || err)); }
+  else if (act === 'delw') { save(id, {deseos: (p.deseos || []).filter(w => w.id !== b.dataset.w)}); }
+});
+
+grid.addEventListener('change', e => {
+  if (e.target.dataset.act !== 'bud') return;
+  const id = e.target.closest('.tag').dataset.id;
+  save(id, {presupuesto: num(e.target.value)});
+});
+
+grid.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, id = f.closest('.tag').dataset.id, p = people.get(id);
+  const texto = f.texto.value.trim(); if (!texto) return;
+  const enlace = f.enlace.value.trim();
+  const w = {id: uid(), texto, precio: num(f.precio.value), enlace: /^https:\/\//.test(enlace) ? enlace : (enlace ? 'https://' + enlace.replace(/^\w+:\/\//, '') : '')};
+  f.reset(); document.activeElement?.blur();
+  save(id, {deseos: [...(p.deseos || []), w]});
+});
+
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const nombre = $('nuevoNombre').value.trim(); if (!nombre || !db) return;
+  const id = uid();
+  db.doc('personas/' + id).set({nombre, presupuesto: null, deseos: [], creado: Date.now()})
+    .then(() => { $('nuevoNombre').value = ''; })
+    .catch(err => msg.textContent = 'No se pudo añadir: ' + (err?.message || err));
+});
+
+$('limite').addEventListener('change', e => {
+  db?.doc('grupo/ajustes').set({limite: num(e.target.value)}).catch(err => msg.textContent = 'No se pudo guardar el límite: ' + (err?.message || err));
+});
+
+const timer = setTimeout(() => { if (!loaded) msg.textContent = 'La lista tarda en cargar. Comprueba la conexión e inténtalo de nuevo.'; }, 10000);
+
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch { db = null; }
+  if (!db) { clearTimeout(timer); msg.textContent = 'Inicia sesión en Claude para ver y editar la lista compartida.'; return; }
+  db.collection('personas').onSnapshot(snap => {
+    clearTimeout(timer); loaded = true;
+    msg.textContent = 'Los cambios se guardan solos y los ve todo el grupo.';
+    const seen = new Set();
+    snap.docs.forEach(d => { seen.add(d.id); const nd = d.data(), old = people.get(d.id); people.set(d.id, nd); if (JSON.stringify(old) !== JSON.stringify(nd)) dirty.add(d.id); });
+    [...people.keys()].forEach(id => { if (!seen.has(id)) people.delete(id); });
+    const ids = new Set(dirty); dirty.clear();
+    ids.forEach(id => renderCard(id));
+    render();
+  }, err => { clearTimeout(timer); msg.textContent = 'No se pudo cargar la lista: ' + (err?.message || err); });
+  db.doc('grupo/ajustes').onSnapshot(s => {
+    const l = s.exists ? num(s.data().limite) : null;
+    if (document.activeElement !== $('limite')) $('limite').value = l ?? '';
+  }, () => {});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#nuevoNombre').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
