@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Personas: cualquiera con el enlace puede leer y escribir,
+    // pero solo con la forma esperada y tamaños razonables.
+    match /personas/{id} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if
+        request.resource.data.keys().hasOnly(['nombre', 'presupuesto', 'deseos', 'creado']) &&
+        request.resource.data.nombre is string &&
+        request.resource.data.nombre.size() > 0 &&
+        request.resource.data.nombre.size() <= 40 &&
+        (request.resource.data.presupuesto == null || request.resource.data.presupuesto is number) &&
+        request.resource.data.deseos is list &&
+        request.resource.data.deseos.size() <= 50;
+    }
+
+    // Límite de gasto del grupo
+    match /grupo/ajustes {
+      allow read: if true;
+      allow write: if
+        request.resource.data.keys().hasOnly(['limite']) &&
+        (request.resource.data.limite == null || request.resource.data.limite is number);
+    }
+  }
+}

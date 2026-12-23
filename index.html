@@ -142,8 +142,10 @@ footer{font-size:14px;color:var(--mute);text-align:center;padding-bottom:28px}
     <div class="grid" id="grid"></div>
   </div>
 </main>
-<footer>Cualquiera del grupo con acceso para editar puede añadir y cambiar listas.</footer>
+<footer>Cualquiera con el enlace puede añadir y cambiar listas. ¡Feliz Navidad!</footer>
 
+<script>window.firebaseDB = new Promise(r => window.__setDB = r);</script>
+<script type="module" src="firebase.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -258,8 +260,8 @@ $('limite').addEventListener('change', e => {
 const timer = setTimeout(() => { if (!loaded) msg.textContent = 'La lista tarda en cargar. Comprueba la conexión e inténtalo de nuevo.'; }, 10000);
 
 (async () => {
-  try { db = await window.claude?.use?.('db'); } catch { db = null; }
-  if (!db) { clearTimeout(timer); msg.textContent = 'Inicia sesión en Claude para ver y editar la lista compartida.'; return; }
+  try { db = await window.firebaseDB; } catch (err) { db = null; console.error(err); }
+  if (!db) { clearTimeout(timer); msg.textContent = 'Falta configurar Firebase: rellena config.js (mira el README).'; return; }
   db.collection('personas').onSnapshot(snap => {
     clearTimeout(timer); loaded = true;
     msg.textContent = 'Los cambios se guardan solos y los ve todo el grupo.';
