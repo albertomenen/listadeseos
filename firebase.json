@@ -1,0 +1,8 @@
+{
+  "firestore": { "database": "(default)", "location": "eur3", "rules": "firestore.rules" },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "README.md", "artifact/**", "**/.*", ".git/**", ".firebase/**", "**/node_modules/**"],
+    "headers": [{ "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+  }
+}

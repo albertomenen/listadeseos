@@ -1,10 +1,9 @@
-// Pega aquí la configuración de tu proyecto de Firebase
-// (Consola de Firebase → Configuración del proyecto → Tus apps → App web → "Configuración del SDK").
+// Configuración pública de Firebase (no es secreta; los datos los protegen las reglas de firestore.rules).
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyADCaZgKxhQizB6xZfdJHwD0Z0VNPHOmzE",
+  authDomain: "lista-amigo-invisible-26.firebaseapp.com",
+  projectId: "lista-amigo-invisible-26",
+  storageBucket: "lista-amigo-invisible-26.firebasestorage.app",
+  messagingSenderId: "361683212644",
+  appId: "1:361683212644:web:cbf8523173cbe7bfdf8271"
 };

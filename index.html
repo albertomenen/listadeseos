@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amigo invisible</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Página compartida de amigo invisible con estilo navideño. Cada persona del grupo añade su nombre, escribe su lista de deseos con precio aproximado y enlace, y pone su presupuesto; también hay un límite de gasto común. Parece un árbol de Navidad con etiquetas de regalo sobre fondo rojo y nieve. También llamado Secret Santa, lista de regalos o carta a Papá Noel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -186,7 +187,7 @@ function cardHTML(id, p) {
     <form class="wish" data-act="addw">
       <input name="texto" maxlength="120" placeholder="Me gustaría…" aria-label="Nuevo deseo" required>
       <input name="precio" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Precio €" aria-label="Precio aproximado">
-      <input class="url" name="enlace" type="url" placeholder="Enlace (opcional)" aria-label="Enlace">
+      <input class="url" name="enlace" type="text" inputmode="url" autocapitalize="off" placeholder="Enlace (opcional)" aria-label="Enlace">
       <button class="btn" type="submit">Añadir deseo</button>
     </form>`;
 }
@@ -197,7 +198,9 @@ function renderCard(id) {
   if (!p) { el?.remove(); return; }
   if (el && el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { dirty.add(id); return; }
   if (!el) { el = document.createElement('article'); el.className = 'tag'; el.dataset.id = id; }
+  const draft = [...el.querySelectorAll('.wish input')].map(i => [i.name, i.value]);
   el.innerHTML = cardHTML(id, p);
+  draft.forEach(([n, v]) => { el.querySelector(`.wish [name="${n}"]`).value = v; });
   dirty.delete(id);
   return el;
 }
@@ -206,7 +209,10 @@ function render() {
   const ids = [...people.keys()].sort((a, b) => (people.get(a).creado || 0) - (people.get(b).creado || 0));
   grid.querySelector('.none')?.remove();
   grid.querySelectorAll('.tag').forEach(el => { if (!people.has(el.dataset.id)) el.remove(); });
-  ids.forEach(id => { const el = renderCard(id) || grid.querySelector(`[data-id="${CSS.escape(id)}"]`); if (el) grid.appendChild(el); });
+  ids.forEach((id, i) => {
+    const el = grid.querySelector(`[data-id="${CSS.escape(id)}"]`) || renderCard(id);
+    if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] || null);
+  });
   if (!ids.length && loaded) grid.innerHTML = `<div class="none"><h3>¡Aún no hay nadie!</h3>Escribe tu nombre arriba para empezar tu carta.</div>`;
   stats();
 }
@@ -269,7 +275,7 @@ const timer = setTimeout(() => { if (!loaded) msg.textContent = 'La lista tarda 
     snap.docs.forEach(d => { seen.add(d.id); const nd = d.data(), old = people.get(d.id); people.set(d.id, nd); if (JSON.stringify(old) !== JSON.stringify(nd)) dirty.add(d.id); });
     [...people.keys()].forEach(id => { if (!seen.has(id)) people.delete(id); });
     const ids = new Set(dirty); dirty.clear();
-    ids.forEach(id => renderCard(id));
+    ids.forEach(id => { if (grid.querySelector(`[data-id="${CSS.escape(id)}"]`)) renderCard(id); });
     render();
   }, err => { clearTimeout(timer); msg.textContent = 'No se pudo cargar la lista: ' + (err?.message || err); });
   db.doc('grupo/ajustes').onSnapshot(s => {
